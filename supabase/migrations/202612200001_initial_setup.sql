@@ -119,7 +119,7 @@ create or replace function public.draw_for_participant(p_name text, p_code text)
 returns jsonb language plpgsql security definer
 set search_path = pg_catalog, public, extensions
 as $$
-declare v_game public.game_state%rowtype; v_giver public.participants%rowtype; v_recipient text; v_ids uuid[];
+declare v_game public.game_state%rowtype; v_giver public.participants%rowtype; v_recipient text; v_ids uuid[]; i integer;
 begin
   select * into v_game from public.game_state where id=true for update;
   if not v_game.started then raise exception 'The game has not started yet.'; end if;
